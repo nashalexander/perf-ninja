@@ -3,7 +3,10 @@
 #include <array>
 #include <random>
 
+#include <iostream>
+
 void solution(std::vector<S> &arr) {
+//std::cout << sizeof(S) << std::endl;
   // 1. shuffle
   static std::random_device rd;
   static std::mt19937 g(rd());
