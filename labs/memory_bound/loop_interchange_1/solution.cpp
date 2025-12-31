@@ -7,18 +7,13 @@
 void zero(Matrix &result) {
   for (int i = 0; i < N; i++) {
     result[i].fill(0);
-    //for (int j = 0; j < N; j++) {
-    //  result[i][j] = 0;
-    //}
   }
 }
 
 // Make identity matrix
 void identity(Matrix &result) {
   for (int i = 0; i < N; i++) {
-    for (int j = 0; j < N; j++) {
-      result[i][j] = 0;
-    }
+    result[i].fill(0);
     result[i][i] = 1;
   }
 }
@@ -51,8 +46,8 @@ Matrix power(const Matrix &input, const uint32_t k) {
   *elementCurrent = input;
 
   // Use binary representation of k to be O(log(k))
-  for (auto i = k; i > 0; i /= 2) {
-    if (i % 2 != 0) {
+  for (uint32_t i = k; i > 0; i >>= 1) {
+    if (i & 1) {
       // Multiply the product by element
       multiply(*productNext, *productCurrent, *elementCurrent);
       std::swap(productNext, productCurrent);
